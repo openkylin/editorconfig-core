@@ -1,0 +1,9 @@
+1001_fix_manpages.patch
+1002_reproducible_builds.patch
+2001_fix_static_libname.patch
+2002_fix_docs_directory.patch
+0005-Also-test-that-shouldn-t-match.patch
+0006-Rename-two-tests-property-value.patch
+0007-Remove-escaped_octothorpe_in_value-per-editorconfig-.patch
+0008-Remove-escaped_semicolon_in_property-per-votes-5-and.patch
+0009-Fix-multiline-result-tests-escape-backslashes.patch

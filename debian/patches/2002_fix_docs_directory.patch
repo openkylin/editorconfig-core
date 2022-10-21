@@ -1,0 +1,20 @@
+Description: Fix the directory name where docs are installed
+ Upstream installs docs to usr/share/doc/editorconfig but in Debian
+ we ship these docs as part of editorconfig-doc package. This patch
+ changes the directory name from editorconfig to editorconfig-doc.
+Author: Vasudev Kamath <kamathvasudev@gmail.com>
+Forwarded: not-needed
+Last-Update: 2016-03-25
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/doc/CMakeLists.txt
++++ b/doc/CMakeLists.txt
+@@ -125,7 +125,7 @@
+ 
+         if(INSTALL_HTML_DOC)
+             install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/html"
+-                DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/doc/editorconfig")
++                DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/doc/editorconfig-doc")
+         endif(INSTALL_HTML_DOC)
+ 
+     else(DOXYGEN_FOUND)
