@@ -1,0 +1,24 @@
+From: Hong Xu <hong@topbug.net>
+Date: Sat, 29 Jun 2019 09:58:59 -0700
+Subject: Remove escaped_octothorpe_in_value per
+ editorconfig/editorconfig-vote#5
+
+---
+ tests/parser/CMakeLists.txt | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/tests/parser/CMakeLists.txt b/tests/parser/CMakeLists.txt
+index 1d8e621..743d797 100644
+--- a/tests/parser/CMakeLists.txt
++++ b/tests/parser/CMakeLists.txt
+@@ -140,10 +140,6 @@ new_ec_test_multiline(octothorpe_comment_between_props_ML comments.in test10.c
+ new_ec_test(octothorpe_in_value comments.in test11.c
+     "^key=value# not comment[ \t\n\r]*$")
+ 
+-# test escaped octothorpes are included in property value
+-new_ec_test(escaped_octothorpe_in_value comments.in test12.c
+-    "^key=value # not comment[ \t\n\r]*$")
+-
+ # test escaped octothorpes are included in section names
+ new_ec_test(escaped_octothorpe_in_section comments.in "test\#.c"
+     "^key=value[ \t\n\r]*$")
