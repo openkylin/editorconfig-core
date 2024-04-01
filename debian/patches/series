@@ -1,0 +1,14 @@
+1003-fix-doc-build.patch
+2001_fix_static_libname.patch
+0005-Also-test-that-shouldn-t-match.patch
+0006-Rename-two-tests-property-value.patch
+0007-Remove-escaped_octothorpe_in_value-per-editorconfig-.patch
+0008-Remove-escaped_semicolon_in_property-per-votes-5-and.patch
+0009-Fix-multiline-result-tests-escape-backslashes.patch
+0010-Fix-typos.patch
+0011-Remove-unsupported-tests.patch
+0012-Remove-colon-separator-fixtures.patch
+0013-Make-sure-that-parsers-accept-empty-.editorconfig-fi.patch
+0014-Test-adjacent-nested-braces-44.patch
+0015-editorconfig-editorconfig-429-Remove-section-name-ke.patch
+0016-Add-update-tests-of-in-values-49.patch

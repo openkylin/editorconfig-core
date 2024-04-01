@@ -1,0 +1,20 @@
+Description: Use the same name for static and shared library
+ Upstream uses libeditorconfig_static.a for static library but
+ d-shlibmove expects both library to have same name. This patch
+ fixes it.
+Author: Vasudev Kamath <kamathvasudev@gmail.com>
+Forwarded: not-needed
+Last-Update: 2016-03-25
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/src/lib/CMakeLists.txt
++++ b/src/lib/CMakeLists.txt
+@@ -57,7 +57,7 @@
+     INTERFACE $<INSTALL_INTERFACE:include>
+ )
+ set_target_properties(editorconfig_static PROPERTIES
+-    OUTPUT_NAME editorconfig_static
++    OUTPUT_NAME editorconfig
+     VERSION ${PROJECT_VERSION})
+ 
+ # We need to link Shwapi since we use PathIsRelative

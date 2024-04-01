@@ -1,0 +1,27 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/pkg-info.mk
+
+# resolve if release is experimental
+EXP_RELEASE = $(filter experimental% UNRELEASED,$(DEB_DISTRIBUTION))
+
+# relax symbols check when targeting experimental
+export DPKG_GENSYMBOLS_CHECK_LEVEL=$(if $(EXP_RELEASE),0,1)
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@ --with pkgkde_symbolshelper
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-DINSTALL_HTML_DOC=ON \
+		-DCMAKE_INSTALL_DOCDIR=/usr/share/doc/editorconfig-doc \
+		-DCMAKE_BUILD_RPATH_USE_ORIGIN=ON
+	
+
+execute_after_dh_shlibdeps:
+	d-devlibdeps \
+		--override s/libeditorconfig0-dev/libeditorconfig-dev/ \
+		debian/libeditorconfig-dev.substvars \
+		debian/tmp/usr/lib/*/*.so

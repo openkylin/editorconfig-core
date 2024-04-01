@@ -1,0 +1,61 @@
+From: Peter Palaga <ppalaga@redhat.com>
+Date: Fri, 19 Jun 2020 20:01:05 +0200
+Subject: Make sure that parsers accept empty .editorconfig files and files
+ containing only comments and newlines (#42)
+
+Close editorconfig/editorconfig#433
+---
+ tests/parser/CMakeLists.txt           | 6 ++++++
+ tests/parser/comments_and_newlines.in | 4 ++++
+ tests/parser/comments_only.in         | 1 +
+ tests/parser/empty.in                 | 0
+ tests/parser/newlines_only.in         | 2 ++
+ 5 files changed, 13 insertions(+)
+ create mode 100644 tests/parser/comments_and_newlines.in
+ create mode 100644 tests/parser/comments_only.in
+ create mode 100644 tests/parser/empty.in
+ create mode 100644 tests/parser/newlines_only.in
+
+diff --git a/tests/parser/CMakeLists.txt b/tests/parser/CMakeLists.txt
+index 91f90eb..8395852 100644
+--- a/tests/parser/CMakeLists.txt
++++ b/tests/parser/CMakeLists.txt
+@@ -120,3 +120,9 @@ new_ec_test(max_property_value limits.in test2
+ # Test max section names
+ new_ec_test(max_section_name_ok limits.in test3 "^key=value[ \t\n\r]*$")
+ new_ec_test(max_section_name_ignore limits.in test4 "^[ \t\n\r]*$")
++
++# Empty .editorconfig files
++new_ec_test(empty_editorconfig_file empty.in test4 "^[ \t\n\r]*$")
++new_ec_test(newlines_only_editorconfig_file newlines_only.in test4 "^[ \t\n\r]*$")
++new_ec_test(comments_only_editorconfig_file comments_only.in test4 "^[ \t\n\r]*$")
++new_ec_test(comments_and_newlines_editorconfig_file comments_and_newlines.in test4 "^[ \t\n\r]*$")
+diff --git a/tests/parser/comments_and_newlines.in b/tests/parser/comments_and_newlines.in
+new file mode 100644
+index 0000000..35fc023
+--- /dev/null
++++ b/tests/parser/comments_and_newlines.in
+@@ -0,0 +1,4 @@
++
++# Just comments
++
++# ... and newlines
+diff --git a/tests/parser/comments_only.in b/tests/parser/comments_only.in
+new file mode 100644
+index 0000000..9592ed2
+--- /dev/null
++++ b/tests/parser/comments_only.in
+@@ -0,0 +1 @@
++# Just a comment, nothing else
+\ No newline at end of file
+diff --git a/tests/parser/empty.in b/tests/parser/empty.in
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/parser/newlines_only.in b/tests/parser/newlines_only.in
+new file mode 100644
+index 0000000..139597f
+--- /dev/null
++++ b/tests/parser/newlines_only.in
+@@ -0,0 +1,2 @@
++
++

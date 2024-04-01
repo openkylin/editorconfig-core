@@ -1,0 +1,37 @@
+From: Jed Mao <jedmao@users.noreply.github.com>
+Date: Sat, 30 Nov 2019 21:35:40 -0600
+Subject: Remove colon separator fixtures
+
+Forgot to remove these in #33
+---
+ tests/parser/whitespace.in | 20 --------------------
+ 1 file changed, 20 deletions(-)
+
+diff --git a/tests/parser/whitespace.in b/tests/parser/whitespace.in
+index b83cc01..d1f3c5f 100644
+--- a/tests/parser/whitespace.in
++++ b/tests/parser/whitespace.in
+@@ -46,23 +46,3 @@ key=value
+ key1=value1
+   key2=value2
+ key3=value3
+-
+-; colon separator with no spaces
+-[test1.d]
+-key:value
+-
+-; colon separator with space after
+-[test2.d]
+-key: value
+-
+-; colon separator with space before and after
+-[test3.d]
+-key : value
+-
+-; colon separator with spaces before
+-[test4.d]
+-  key:value
+-
+-; colon separator with spaces after property value
+-[test5.d]
+-key:value  
