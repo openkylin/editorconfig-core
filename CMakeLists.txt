@@ -29,7 +29,7 @@
 cmake_minimum_required(VERSION 3.5.1)
 cmake_policy(VERSION 3.5.1)
 
-project(editorconfig VERSION "0.12.7" LANGUAGES C)
+project(editorconfig VERSION "0.12.5" LANGUAGES C)
 
 set(PROJECT_VERSION_SUFFIX "")
 
@@ -52,7 +52,7 @@ add_custom_target(uninstall
     ${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake)
 
 # package target
-set(HOME_URL "https://editorconfig.org")
+set(HOME_URL "http://editorconfig.org")
 set(MAILING_LIST "editorconfig@googlegroups.com")
 
 set(CPACK_PACKAGE_VENDOR "EditorConfig Team")
