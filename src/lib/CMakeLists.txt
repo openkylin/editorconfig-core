@@ -43,7 +43,7 @@ set_target_properties(editorconfig_shared PROPERTIES
 
 # We need to link Shwapi since we use PathIsRelative
 if(WIN32)
-    target_link_libraries(editorconfig_shared Shlwapi)
+    target_link_libraries(editorconfig_shared shlwapi)
 endif()
 target_link_libraries(editorconfig_shared ${PCRE2_LIBRARIES})
 if (BUILD_STATICALLY_LINKED_EXE)
@@ -62,7 +62,7 @@ set_target_properties(editorconfig_static PROPERTIES
 
 # We need to link Shwapi since we use PathIsRelative
 if(WIN32)
-    target_link_libraries(editorconfig_static Shlwapi)
+    target_link_libraries(editorconfig_static shlwapi)
 endif()
 target_link_libraries(editorconfig_static ${PCRE2_LIBRARIES})
 
@@ -90,6 +90,16 @@ if(NOT BUILD_STATICALLY_LINKED_EXE)
         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
 endif()
 
+if(IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}")
+    set(libdir_for_pc_file "${CMAKE_INSTALL_LIBDIR}")
+else()
+    set(libdir_for_pc_file "\${prefix}/${CMAKE_INSTALL_LIBDIR}")
+endif()
+if(IS_ABSOLUTE "${CMAKE_INSTALL_INCLUDEDIR}")
+    set(includedir_for_pc_file "${CMAKE_INSTALL_INCLUDEDIR}")
+else()
+    set(includedir_for_pc_file "\${prefix}/${CMAKE_INSTALL_INCLUDEDIR}")
+endif()
 configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/editorconfig.pc.in
     ${CMAKE_CURRENT_BINARY_DIR}/editorconfig.pc
