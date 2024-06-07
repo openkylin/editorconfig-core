@@ -57,7 +57,7 @@ target_include_directories(editorconfig_static
     INTERFACE $<INSTALL_INTERFACE:include>
 )
 set_target_properties(editorconfig_static PROPERTIES
-    OUTPUT_NAME editorconfig_static
+    OUTPUT_NAME editorconfig
     VERSION ${PROJECT_VERSION})
 
 # We need to link Shwapi since we use PathIsRelative
