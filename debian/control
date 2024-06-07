@@ -10,7 +10,7 @@ Build-Depends:
  libjs-jquery,
  pkg-config,
  pkg-kde-tools,
-Maintainer: Jonas Smedegaard <dr@jones.dk>
+Maintainer: openKylin Developers <packaging@lists.openkylin.top>
 Uploaders: Vasudev Kamath <kamathvasudev@gmail.com>
 Standards-Version: 4.6.2
 Homepage: https://editorconfig.org/
