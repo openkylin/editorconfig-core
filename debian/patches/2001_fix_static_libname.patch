@@ -1,15 +1,23 @@
-Description: Use the same name for static and shared library
- Upstream uses libeditorconfig_static.a for static library but
- d-shlibmove expects both library to have same name. This patch
- fixes it.
-Author: Vasudev Kamath <kamathvasudev@gmail.com>
+From: Vasudev Kamath <kamathvasudev@gmail.com>
+Date: Fri, 7 Jun 2024 08:32:36 +0000
+Subject: Use the same name for static and shared library
+
 Forwarded: not-needed
 Last-Update: 2016-03-25
+
+Upstream uses libeditorconfig_static.a for static library but
+d-shlibmove expects both library to have same name. This patch
+fixes it.
+Last-Update: 2016-03-25
 ---
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+ src/lib/CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/lib/CMakeLists.txt b/src/lib/CMakeLists.txt
+index 03c32c2..31ab71f 100644
 --- a/src/lib/CMakeLists.txt
 +++ b/src/lib/CMakeLists.txt
-@@ -57,7 +57,7 @@
+@@ -57,7 +57,7 @@ target_include_directories(editorconfig_static
      INTERFACE $<INSTALL_INTERFACE:include>
  )
  set_target_properties(editorconfig_static PROPERTIES
